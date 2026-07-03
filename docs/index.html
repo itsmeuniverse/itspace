@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ITSPACE: Monotone Gaussian Optimal Transport Updates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="citation_title" content="ITSPACE: Monotone Gaussian Optimal Transport Updates">
+  <meta name="citation_author" content="Na, Woojoo">
+  <meta name="citation_author" content="Dy, Jennifer">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the 43rd International Conference on Machine Learning">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.30523">
+  <meta name="citation_arxiv_id" content="2606.30523">
+
+  <meta property="og:title" content="ITSPACE: Monotone Gaussian Optimal Transport Updates">
+  <meta property="og:description" content="Certified few-step Gaussian OT updates for low-rank covariance alignment, with PSD/rank preservation and monotone Bures-Wasserstein descent.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://itsmeuniverse.github.io/itspace/">
+  <meta property="og:image" content="https://itsmeuniverse.github.io/itspace/teaser.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ITSPACE: Monotone Gaussian Optimal Transport Updates">
+  <meta name="twitter:description" content="Certified few-step Gaussian OT updates for low-rank covariance alignment.">
+  <meta name="twitter:image" content="https://itsmeuniverse.github.io/itspace/teaser.png">
+
+  <style>
+    body {
+      max-width: 960px;
+      margin: 42px auto;
+      padding: 0 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+      color: #121212;
+    }
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      margin-top: 2rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.25rem;
+    }
+    .authors {
+      font-size: 1.08rem;
+      margin-bottom: 0.2rem;
+    }
+    .venue {
+      font-weight: 650;
+      margin-top: 0;
+      color: #333;
+    }
+    .summary {
+      font-size: 1.08rem;
+      margin: 1.4rem 0;
+    }
+    .links {
+      margin: 1.2rem 0 1.8rem 0;
+    }
+    .links a {
+      display: inline-block;
+      margin: 6px 7px 6px 0;
+      padding: 7px 13px;
+      border: 1px solid #111;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+    }
+    .links a:hover {
+      background: #111;
+      color: #fff;
+    }
+    .teaser {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      margin: 1.5rem 0;
+      background: #fff;
+    }
+    .note {
+      background: #f7f7f7;
+      border-left: 4px solid #222;
+      padding: 12px 16px;
+      margin: 1.2rem 0;
+    }
+    pre {
+      background: #f6f6f6;
+      padding: 16px;
+      overflow-x: auto;
+      border-radius: 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>ITSPACE: Monotone Gaussian Optimal Transport Updates</h1>
+
+  <p class="authors">
+    <strong>Woojoo Na</strong>, Jennifer Dy
+  </p>
+
+  <p class="venue">
+    Accepted to ICML 2026
+  </p>
+
+  <p class="summary">
+    <strong>ITSPACE</strong> is a certified few-step Gaussian optimal transport method for
+    low-rank covariance alignment, with closed-form Bures-Wasserstein updates,
+    PSD/rank preservation, and monotone descent guarantees.
+  </p>
+
+  <div class="links">
+    <a href="https://arxiv.org/pdf/2606.30523">PDF</a>
+    <a href="https://arxiv.org/abs/2606.30523">arXiv</a>
+    <a href="https://arxiv.org/html/2606.30523v1">arXiv HTML</a>
+    <a href="https://openreview.net/forum?id=BdCjuNqZst&noteId=4MHUZDOISd">OpenReview</a>
+    <a href="https://github.com/itsmeuniverse/itspace">Code</a>
+    <a href="poster.pdf">Poster</a>
+    <a href="https://recorder-v3.slideslive.com/#/share?share=112914&s=04610793-729e-4487-99d9-e95ac33568a1">Video</a>
+    <a href="https://itsmeuniverse.github.io/">Website</a>
+  </div>
+
+  <img class="teaser" src="teaser.png" alt="ITSPACE overview">
+
+  <h2>Abstract</h2>
+  <p>
+    Covariance matrices serve as compact descriptors of feature distributions in many
+    machine-learning pipelines, including domain adaptation and Gaussian embeddings.
+    Under a centered Gaussian approximation, the unregularized Wasserstein-2
+    optimal-transport discrepancy admits a closed form on covariances given by the
+    Bures-Wasserstein objective. ITSPACE directly optimizes this exact objective
+    through closed-form updates in a square-root factorization, preserving PSD
+    structure and supporting rank-restricted factors.
+  </p>
+
+  <h2>Key idea</h2>
+  <p>
+    The Bures-Wasserstein covariance objective becomes a quadratic term minus a nuclear
+    norm under a low-rank square-root factorization. A polar/Procrustes certificate
+    gives a tight linear minorization, leading to a closed-form proximal
+    majorization-minimization update.
+  </p>
+
+  <h2>Why it matters</h2>
+  <p>
+    ITSPACE targets settings where covariance states must be updated in only a few
+    valid steps under strict compute budgets, such as domain adaptation,
+    representation drift correction, whitening-recoloring modules, normalization,
+    Gaussian embeddings, and covariance-aware model adaptation.
+  </p>
+
+  <h2>Code</h2>
+  <p>
+    The repository contains a clean reusable implementation, a minimal example, and
+    the ICML paper reproduction scripts.
+  </p>
+
+  <pre><code>git clone https://github.com/itsmeuniverse/itspace.git
+cd itspace
+pip install -e .
+python examples/minimal.py</code></pre>
+
+  <h2>BibTeX</h2>
+  <pre><code>@inproceedings{na2026itspace,
+  title     = {ITSPACE: Monotone Gaussian Optimal Transport Updates},
+  author    = {Na, Woojoo and Dy, Jennifer},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  year      = {2026}
+}</code></pre>
+
+  <h2>Opportunities</h2>
+  <div class="note">
+    I am looking to build this direction into a broader research agenda around
+    certified few-step Gaussian OT, covariance geometry, representation adaptation,
+    and distribution shift. I am especially interested in winter 2026-27 research
+    internships and summer 2027 research internships or visiting PhD collaborations.
+  </div>
+</body>
+</html>

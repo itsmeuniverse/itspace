@@ -1,0 +1,55 @@
+{
+  "datasets": {
+    "camelyon17": {
+      "dataset": "data/camelyon17_train_to_test",
+      "seeds": "0,1,2",
+      "K": 20,
+      "rank": 16,
+      "methods": "itspace,bw_geodesic,bw_gd,euclidean,logeuclid,airm,sinkhorn,sinkhorn_gaus",
+      "dtype": "float64",
+      "itspace_lambda": 6.0,
+      "itspace_polar": "svd",
+      "itspace_polar_ns_iters": 30,
+      "bw_gd_eta": 0.3,
+      "bw_gd_max_backtracks": 30,
+      "bw_gd_bt_shrink": 0.5,
+      "sinkhorn_eps": 0.3,
+      "sinkhorn_n": 512,
+      "sinkhorn_iters_per_step": 10
+    },
+    "visda2017": {
+      "dataset": "data/visda2017_train_to_validation",
+      "seeds": "0,1,2",
+      "K": 20,
+      "rank": 16,
+      "methods": "itspace,bw_geodesic,bw_gd,euclidean,logeuclid,airm,sinkhorn,sinkhorn_gaus",
+      "dtype": "float64",
+      "itspace_lambda": 6.0,
+      "itspace_polar": "svd",
+      "itspace_polar_ns_iters": 30,
+      "bw_gd_eta": 0.3,
+      "bw_gd_max_backtracks": 30,
+      "bw_gd_bt_shrink": 0.5,
+      "sinkhorn_eps": 0.3,
+      "sinkhorn_n": 512,
+      "sinkhorn_iters_per_step": 10
+    },
+    "terra": {
+      "dataset": "data/terra_cct20_loc38_43_to_46_100_r50avgpool2048_fullcov",
+      "seeds": "0,1,2",
+      "K": 20,
+      "rank": 16,
+      "methods": "itspace,bw_geodesic,bw_gd,euclidean,logeuclid,airm,sinkhorn,sinkhorn_gaus",
+      "dtype": "float64",
+      "itspace_lambda": 6.0,
+      "itspace_polar": "svd",
+      "itspace_polar_ns_iters": 30,
+      "bw_gd_eta": 0.3,
+      "bw_gd_max_backtracks": 30,
+      "bw_gd_bt_shrink": 0.5,
+      "sinkhorn_eps": 0.3,
+      "sinkhorn_n": 512,
+      "sinkhorn_iters_per_step": 10
+    }
+  }
+}

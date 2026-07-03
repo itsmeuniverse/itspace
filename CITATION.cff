@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying ICML 2026 paper."
+title: "ITSPACE: Monotone Gaussian Optimal Transport Updates"
+authors:
+  - family-names: Na
+    given-names: Woojoo
+    email: na.w@northeastern.edu
+  - family-names: Dy
+    given-names: Jennifer
+conference:
+  name: "International Conference on Machine Learning"
+year: 2026
+url: "https://itsmeuniverse.github.io/itspace/"
+repository-code: "https://github.com/itsmeuniverse/itspace"
+license: "GPL-3.0-only"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2606.30523"

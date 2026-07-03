@@ -1,0 +1,48 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environments
+.env
+.venv
+venv/
+env/
+.conda/
+.mamba/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Data and results
+data/
+results/
+paper_experiments/data/
+paper_experiments/results/
+paper_experiments/**/results/
+paper_experiments/**/paper_runs/
+paper_experiments/**/raw_runs/
+paper_experiments/**/paper_artifacts/
+
+# Large artifacts
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.pickle
+
+# Keep specific small demo data only if explicitly added
+!examples/data/
+!examples/data/*.npz

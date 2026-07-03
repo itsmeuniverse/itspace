@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="60" y="150" font-family="Arial" font-size="62" font-weight="700" fill="black">
+    ITSPACE
+  </text>
+  <text x="60" y="235" font-family="Arial" font-size="38" fill="black">
+    Monotone Gaussian Optimal Transport Updates
+  </text>
+  <text x="60" y="320" font-family="Arial" font-size="30" fill="black">
+    Certified few-step Bures-Wasserstein covariance alignment
+  </text>
+  <text x="60" y="385" font-family="Arial" font-size="26" fill="black">
+    PSD/rank preservation · closed-form low-rank factor updates
+  </text>
+</svg>
